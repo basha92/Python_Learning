@@ -1,6 +1,7 @@
 import pytest
 import json
 from utils.api_client import APIClient
+import uuid
 
 @pytest.fixture(scope="module")
 def api_client():
@@ -44,4 +45,37 @@ def test_create_users(api_client):
     #new_data = response_new.json()
     #print(json.dumps(new_data, indent=4))
     #assert response_new.json()['name'] == 'Prasanth'
+
+def test_update_users(api_client, load_test_data):
+    #1. create data to insert or add
+    #updated_data = {
+        #'name': 'Prasanth K',
+        #'username': 'qa user',
+        #'email':'test@gmail.com'
+   # }
+   #1. loading the data from json file
+   updated_data = load_test_data["new_user"].copy() #The .copy() lets you change the email without modifying the fixture’s shared data.
+
+   #creating unique email for each test run
+   unique_email = f"test_{uuid.uuid4().hex[:8]}@gmail.com"
+   print(f"Unique email generated: {unique_email}")
+   updated_data['email'] = unique_email
+   
+   #2. send through post
+   response_put = api_client.put("users/1", updated_data) #need to specify which user is gettint updated
+   put_data = response_put.json()
+   print(json.dumps(put_data, indent=4))
+   
+   #3.ensure the data is added
+   assert response_put.status_code == 200
+   
+   #vaidation
+   #assert response_post.json()['name'] == 'Prasanth'
+   assert put_data["name"] == "Prasanth K"
+
+def test_delete_users(api_client):
+    response_delete = api_client.delete("users/1")
+    delete_data = response_delete.json()
+    print(json.dumps(delete_data, indent=4))
+    assert response_delete.status_code == 200
 

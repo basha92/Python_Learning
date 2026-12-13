@@ -17,3 +17,13 @@ class APIClient:
             url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
             response = requests.post(url,headers=self.headers, json=data)
             return response
+
+    def put(self, endpoint, data):
+                url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
+                response = requests.put(url,headers=self.headers, json=data)
+                return response
+
+    def delete(self, endpoint):
+            url = f"{self.BASE_URL}/{endpoint}"  #just pass the end point while calling the function
+            response = requests.delete(url,headers=self.headers)
+            return response
