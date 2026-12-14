@@ -12,7 +12,7 @@ on:
       
 jobs:
   run-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9.20'
+          python-version: '3.9'
 
       - name: Install dependencies
         run: |
