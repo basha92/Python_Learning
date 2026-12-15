@@ -85,7 +85,7 @@ Patient_Case_Framework/
     └── test_invalid.py
 ```
 
-`conftest.py` contains reusable fixtures. The test modules use those fixtures to create patient records and check validation behaviour.
+`../API_Full_Prashanth/conftest.py` contains reusable fixtures. The test modules use those fixtures to create patient records and check validation behaviour.
 
 ## Final test results
 

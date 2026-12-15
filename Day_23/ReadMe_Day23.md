@@ -54,7 +54,7 @@ Patient_API_Framework/
     └── test_query_parameters.py
 ```
 
-### Shared API URL fixture (`conftest.py`)
+### Shared API URL fixture (`../API_Full_Prashanth/conftest.py`)
 
 ```python
 import pytest

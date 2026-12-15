@@ -212,7 +212,7 @@ Use the JSONPlaceholder demo API.
 
 **Exercise 4: pytest fixtures**
 
-- Create an API URL fixture in `conftest.py`.
+- Create an API URL fixture in `../API_Full_Prashanth/conftest.py`.
 - Use the fixture in at least two tests.
 - Run the full test suite.
 
